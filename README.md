@@ -1,6 +1,6 @@
 # Height & Distance Measurement using OpenCV & Camera Trigonometry
 
-Proyek/Skrip ini digunakan untuk **mengukur jarak horizontal ($D$)** dan **tinggi objek ($H$)** secara interaktif dari sebuah gambar menggunakan prinsip matematika trigonometri dan model kamera pinhole (termasuk matriks intrinsik kamera).
+Proyek/Skrip ini digunakan untuk  **tinggi objek ($H$)** secara interaktif dari sebuah gambar menggunakan prinsip matematika trigonometri dan model kamera pinhole (termasuk matriks intrinsik kamera).
 
 ---
 
