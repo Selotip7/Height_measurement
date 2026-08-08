@@ -17,12 +17,14 @@ This project/script interactively calculates an object's height ($H$) from an im
 ### 1. Camera Model & Scaling
 The initial camera intrinsic matrix is calibrated at a resolution of $W_{\text{cal}} \times H_{\text{cal}}$:
 
-- $\text{scale}_x = \frac{W_{\text{img}}}{W_{\text{cal}}}$
-- $\text{scale}_y = \frac{H_{\text{img}}}{H_{\text{cal}}}$
-- $f_x = f_{x,0} \times \text{scale}_x$
-- $f_y = f_{y,0} \times \text{scale}_y$
-- $c_x = c_{x,0} \times \text{scale}_x$
-- $c_y = c_{y,0} \times \text{scale}_y$
+- scale_x = W_img / W_cal
+- scale_y = H_img / H_cal
+
+- fx = fx_0 × scale_x
+- fy = fy_0 × scale_y
+
+- cx = cx_0 × scale_x
+- cy = cy_0 × scale_y$
 
 ### 2. Horizontal Distance Calculation ($D$)
 Based on the bottom coordinate of the object ($y_{\text{bottom}}$):
