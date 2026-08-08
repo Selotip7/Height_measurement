@@ -29,8 +29,8 @@ The initial camera intrinsic matrix is calibrated at a resolution of $W_{\text{c
 ### 2. Horizontal Distance Calculation ($D$)
 Based on the bottom coordinate of the object ($y_{\text{bottom}}$):
 $$\theta_{\text{bottom}} = \arctan\left(\frac{y_{\text{bottom}} - c_y}{f_y}\right)$$
-$$\beta = \text{pitch} + \theta_{\text{bottom}}$$
-$$D = \frac{H_{\text{camera}}}{\tan(\beta)}$$
+|| $$\beta = \text{pitch} + \theta_{\text{bottom}}$$
+|| $$D = \frac{H_{\text{camera}}}{\tan(\beta)}$$
 
 ### 3. Object Height Calculation ($H$)
 Based on the top coordinate of the object ($y_{\text{top}}$):
