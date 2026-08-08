@@ -16,7 +16,15 @@ Proyek/Skrip ini digunakan untuk  **tinggi objek ($H$)** secara interaktif dari 
 
 ### 1. Model Kamera & Skala
 Matriks intrinsik kamera awal dikalibrasi pada resolusi W_cal x H_cal:
-\text{scale}_x = \frac{W_{\text{img}}}{W_{\text{cal}}}, \quad \text{scale}_y = \frac{H_{\text{img}}}{H_{\text{cal}}}
+
+- scale_x = W_img / W_cal
+- scale_y = H_img / H_cal
+
+- fx = fx_0 × scale_x
+- fy = fy_0 × scale_y
+
+- cx = cx_0 × scale_x
+- cy = cy_0 × scale_y
 
 ### 2. Perhitungan Jarak Horizontal ($D$)
 Berdasarkan koordinat bagian bawah objek ($y_{\text{bottom}}$):
