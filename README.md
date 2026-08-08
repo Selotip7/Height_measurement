@@ -35,8 +35,8 @@ $$\theta_{\text{bottom}} = \arctan\left(\frac{y_{\text{bottom}} - c_y}{f_y}\righ
 ### 3. Object Height Calculation ($H$)
 Based on the top coordinate of the object ($y_{\text{top}}$):
 $$\theta_{\text{top}} = \arctan\left(\frac{y_{\text{top}} - c_y}{f_y}\right)$$
-$$\alpha = \text{pitch} + \theta_{\text{top}}$$
-$$H = H_{\text{camera}} - \left(D \cdot \tan(\alpha)\right)$$
+|| $$\alpha = \text{pitch} + \theta_{\text{top}}$$
+|| $$H = H_{\text{camera}} - \left(D \cdot \tan(\alpha)\right)$$
 
 ---
 
