@@ -1,47 +1,45 @@
 # Height Measurement using OpenCV & Camera Trigonometry
 
-Proyek/Skrip ini digunakan untuk  **tinggi objek ($H$)** secara interaktif dari sebuah gambar menggunakan prinsip matematika trigonometri dan model kamera pinhole (termasuk matriks intrinsik kamera).
+This project/script interactively calculates an object's height ($H$) from an image using trigonometric principles and the pinhole camera model (including the camera intrinsic matrix).
 
 ---
 
-## 📌 Fitur Utama
-1. **Interactive Bounding Box (Rectangle Drawing):** Pengguna dapat melakukan *drag-and-drop* mouse untuk menggambar *rectangle* pada gambar.
-2. **Estimasi Jarak ($D$):** Menghitung jarak horizontal kamera ke posisi alas/dasar objek dalam satuan meter.
-3. **Estimasi Tinggi ($H$):** Menghitung tinggi asli objek dari permukaan dalam satuan meter dan centimeter.
-4. **Rescaling Intrinsik Otomatis:** Menyesuaikan focal length ($f_x, f_y$) dan optical center ($c_x, c_y$) terhadap ukuran gambar yang di-resize secara dinamis.
+## 📌 Key Features
+1. **Interactive Bounding Box (Rectangle Drawing):** Users can click and drag the mouse to draw a bounding box around the target object in the image.
+2. **Distance Estimation ($D$):** Calculates the horizontal distance from the camera to the base/bottom position of the object in meters.
+3. **Height Estimation ($H$):** Calculates the real-world height of the object from the ground level in both meters and centimeters.
+4. **Automatic Intrinsic Rescaling:** Dynamically adjusts the focal length ($f_x, f_y$) and optical center ($c_x, c_y$) to match resized image dimensions.
 
 ---
 
-## 📐 Prinsip & Rumus Matematika
+## 📐 Mathematical Principles & Formulas
 
-### 1. Model Kamera & Skala
-Matriks intrinsik kamera awal dikalibrasi pada resolusi W_cal x H_cal:
+### 1. Camera Model & Scaling
+The initial camera intrinsic matrix is calibrated at a resolution of $W_{\text{cal}} \times H_{\text{cal}}$:
 
-- scale_x = W_img / W_cal
-- scale_y = H_img / H_cal
+- $\text{scale}_x = \frac{W_{\text{img}}}{W_{\text{cal}}}$
+- $\text{scale}_y = \frac{H_{\text{img}}}{H_{\text{cal}}}$
+- $f_x = f_{x,0} \times \text{scale}_x$
+- $f_y = f_{y,0} \times \text{scale}_y$
+- $c_x = c_{x,0} \times \text{scale}_x$
+- $c_y = c_{y,0} \times \text{scale}_y$
 
-- fx = fx_0 × scale_x
-- fy = fy_0 × scale_y
-
-- cx = cx_0 × scale_x
-- cy = cy_0 × scale_y
-
-### 2. Perhitungan Jarak Horizontal ($D$)
-Berdasarkan koordinat bagian bawah objek ($y_{\text{bottom}}$):
+### 2. Horizontal Distance Calculation ($D$)
+Based on the bottom coordinate of the object ($y_{\text{bottom}}$):
 $$\theta_{\text{bottom}} = \arctan\left(\frac{y_{\text{bottom}} - c_y}{f_y}\right)$$
 $$\beta = \text{pitch} + \theta_{\text{bottom}}$$
-$$D = \frac{H_{\text{kamera}}}{\tan(\beta)}$$
+$$D = \frac{H_{\text{camera}}}{\tan(\beta)}$$
 
-### 3. Perhitungan Tinggi Objek ($H$)
-Berdasarkan koordinat bagian atas objek ($y_{\text{top}}$):
+### 3. Object Height Calculation ($H$)
+Based on the top coordinate of the object ($y_{\text{top}}$):
 $$\theta_{\text{top}} = \arctan\left(\frac{y_{\text{top}} - c_y}{f_y}\right)$$
 $$\alpha = \text{pitch} + \theta_{\text{top}}$$
-$$H = H_{\text{kamera}} - \left(D \cdot \tan(\alpha)\right)$$
+$$H = H_{\text{camera}} - \left(D \cdot \tan(\alpha)\right)$$
 
 ---
 
-## ⚙️ Persyaratan (Prerequisites)
+## ⚙️ Prerequisites
 
-Pastikan pustaka Python berikut telah terinstal:
+Ensure the following Python libraries are installed:
 ```bash
 pip install opencv-python numpy
